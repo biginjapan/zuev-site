@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serge Zuev</title>
+<meta name="description" content="Serge Zuev, principal product designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Suisse Int'l loads from /fonts once the licensed files are added; Inter stands in until then */
+@font-face{font-family:"Suisse Intl";src:url(fonts/SuisseIntl-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Suisse Intl";src:url(fonts/SuisseIntl-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+/* VOICE: quiet, confident, one sentence does the work
+   IDEA: a calling card set in type, nothing else on the table
+   PICTURE: the sentence itself, large grotesk on black
+   COLOUR and TYPE: black ground, white Suisse Int'l, cool grey for the links
+   LAYOUT: top-left block, generous margins, stacks naturally on phones */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#9fa3b2;--rule:#2a2c33}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/2 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{padding:clamp(40px,7vw,96px) clamp(24px,5vw,72px)}
+.card{max-width:560px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+h1{font:400 clamp(32px,4.6vw,50px)/1.15 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0;padding-bottom:20px;border-bottom:1px solid var(--rule);text-wrap:balance}
+h1 a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em;text-decoration-color:#555}
+h1 a:hover{text-decoration-color:var(--ink)}
+.links{margin:12px 0 0;color:var(--mute)}
+.links a{color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:3px}
+.links a:focus-visible,h1 a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.sep{margin:0 8px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<main>
+  <div class="card">
+    <h1>Serge Zuev is a principal product designer based in greater New York City. Currently designing private credit analytics at <a href="https://www.allvuesystems.com/">Allvue Systems</a>.</h1>
+    <p class="links">
+      <a href="mailto:serge@zuev.com">Email</a><span class="sep" aria-hidden="true">—</span><a href="https://www.linkedin.com/">LinkedIn</a>
+    </p>
+  </div>
+</main>
+</body>
+</html>
