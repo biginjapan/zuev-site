@@ -28,10 +28,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 14px/2 "Suisse Intl
 <style>
 main{padding:var(--m)}
 .card{max-width:1050px}
-h1,.links{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.links{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 h1{font:400 clamp(32px,4.6vw,50px)/1.15 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0;padding-bottom:40px;text-wrap:balance;color:#fff}
-h1 a{color:var(--ink);text-decoration:none}
-h1 a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(.14em + 6px);text-decoration-color:#fff}
+h1 a{color:var(--ink);text-decoration:none;position:relative}
+h1 a:hover{color:#fff}
+/* hover underline drawn by the link itself: the words are inline-blocks, which a text underline skips */
+h1 a::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:1px;background:#fff;opacity:0}
+h1 a:hover::after{opacity:1}
+/* Text reveal, after Arc UI (uiarc.dev/components/text-reveal): each word rises out of its own clip and sharpens from blur, once, in pure CSS */
+.tr-clip{display:inline-block;vertical-align:top;padding:.1em .16em .24em;margin:-.1em -.16em -.24em;-webkit-mask-image:linear-gradient(#000 calc(100% - .18em),transparent);mask-image:linear-gradient(#000 calc(100% - .18em),transparent)}
+.tr-word{display:inline-block;animation:tr-rise .76s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards,tr-fade .44s cubic-bezier(.22,1,.36,1) var(--d,0s) backwards,tr-focus .58s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards}
+@keyframes tr-rise{from{transform:translateY(.62em)}}
+@keyframes tr-fade{from{opacity:0}}
+@keyframes tr-focus{from{filter:blur(8px)}}
+@media (prefers-reduced-motion:reduce){.tr-clip{-webkit-mask-image:none;mask-image:none}.tr-word{animation:tr-fade .15s cubic-bezier(.22,1,.36,1) backwards!important}}
 .links{position:fixed;left:var(--m);bottom:calc(var(--m) - 8px);margin:0;font:400 clamp(32px,4.6vw,50px)/1.15 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.025em;color:var(--mute)}
 .links a{color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
 .links a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(.14em + 6px);text-decoration-color:#fff}
@@ -41,7 +51,7 @@ h1 a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;te
 </style>
 <main>
   <div class="card">
-    <h1>Serge Zuev is a product designer based in greater New York City. Currently designing private investment intelligence at <a href="https://www.allvuesystems.com/">Allvue Systems</a>.</h1>
+    <h1 aria-label="Serge Zuev is a product designer based in greater New York City. Currently designing private investment intelligence at Allvue Systems."><span class="tr-clip"><span class="tr-word" style="--d:0.100s">Serge</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.118s">Zuev</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.136s">is</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.154s">a</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.172s">product</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.190s">designer</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.208s">based</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.226s">in</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.244s">greater</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.262s">New</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.280s">York</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.298s">City.</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.316s">Currently</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.334s">designing</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.352s">private</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.370s">investment</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.388s">intelligence</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.406s">at</span></span> <a href="https://www.allvuesystems.com/"><span class="tr-clip"><span class="tr-word" style="--d:0.424s">Allvue</span></span> <span class="tr-clip"><span class="tr-word" style="--d:0.442s">Systems</span></span></a><span class="tr-clip"><span class="tr-word" style="--d:0.442s">.</span></span></h1>
     <p class="links">
       <a href="mailto:serge@zuev.com">Email</a><span class="sep" aria-hidden="true">·</span><a href="https://www.linkedin.com/in/sergezuev/">LinkedIn</a>
     </p>
