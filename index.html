@@ -30,10 +30,10 @@ main{padding:var(--m)}
 .card{max-width:1050px}
 .links{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 h1{font:400 clamp(32px,4.6vw,50px)/1.15 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0;padding-bottom:40px;text-wrap:balance;color:#7F7F7F}
-h1 a{color:var(--ink);text-decoration:none;position:relative}
+h1 a{color:var(--ink);text-decoration:none;position:relative;transition:color .35s cubic-bezier(.22,1,.36,1)}
 h1 a:hover{color:#fff}
 /* hover underline drawn by the link itself: the words are inline-blocks, which a text underline skips */
-h1 a::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:1px;background:#fff;opacity:0}
+h1 a::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:1px;background:#fff;opacity:0;transition:opacity .35s cubic-bezier(.22,1,.36,1)}
 h1 a:hover::after{opacity:1}
 /* Text reveal, after Arc UI (uiarc.dev/components/text-reveal): each word rises out of its own clip and sharpens from blur, once, in pure CSS */
 .tr-clip{display:inline-block;vertical-align:top;padding:.1em .16em .24em;margin:-.1em -.16em -.24em;-webkit-mask-image:linear-gradient(#000 calc(100% - .18em),transparent);mask-image:linear-gradient(#000 calc(100% - .18em),transparent)}
@@ -43,8 +43,8 @@ h1 a:hover::after{opacity:1}
 @keyframes tr-focus{from{filter:blur(8px)}}
 @media (prefers-reduced-motion:reduce){.tr-clip{-webkit-mask-image:none;mask-image:none}.tr-word{animation:tr-fade .15s cubic-bezier(.22,1,.36,1) backwards!important}}
 .links{position:fixed;left:var(--m);bottom:calc(var(--m) - 8px);margin:0;font:400 clamp(32px,4.6vw,50px)/1.15 "Suisse Intl","Inter",system-ui,sans-serif;letter-spacing:-.025em;color:var(--mute)}
-.links a{color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
-.links a:hover{color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(.14em + 6px);text-decoration-color:#fff}
+.links a{color:var(--ink);display:inline-block;padding:8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(.14em + 6px);text-decoration-color:transparent;transition:color .35s cubic-bezier(.22,1,.36,1),text-decoration-color .35s cubic-bezier(.22,1,.36,1)}
+.links a:hover{color:#fff;text-decoration-color:#fff}
 .links a:focus-visible,h1 a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .sep{margin:0 8px}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
